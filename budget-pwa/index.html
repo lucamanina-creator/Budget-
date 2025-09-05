@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Budget</title>
+  <meta name="theme-color" content="#0ea5e9">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>💶 Budget</h1>
+    <button id="installBtn" hidden>Installa</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-label">Saldo</div>
+          <div class="kpi-value" id="balance">€0,00</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Entrate (mese)</div>
+          <div class="kpi-value pos" id="monthIn">€0,00</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Uscite (mese)</div>
+          <div class="kpi-value neg" id="monthOut">€0,00</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Aggiungi movimento</h2>
+      <form id="txForm">
+        <div class="grid">
+          <label>Data
+            <input type="date" id="txDate" required>
+          </label>
+          <label>Descrizione
+            <input type="text" id="txDesc" placeholder="Es. Spesa supermercato" required>
+          </label>
+          <label>Categoria
+            <input type="text" id="txCat" placeholder="Es. Spesa, Trasporti, Stipendio">
+          </label>
+          <label>Importo (€)
+            <input type="number" id="txAmount" step="0.01" placeholder="-12.50 per uscita, 1200 per entrata" required>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit">Aggiungi</button>
+          <button type="button" id="clearBtn" class="ghost">Svuota tutto</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Movimenti</h2>
+      <div class="table-controls">
+        <input type="search" id="search" placeholder="Cerca per descrizione o categoria…">
+        <select id="monthFilter"></select>
+      </div>
+      <table id="txTable">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Descrizione</th>
+            <th>Categoria</th>
+            <th class="num">Importo</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="exports">
+        <button id="exportJson">Esporta JSON</button>
+        <button id="exportCsv">Esporta CSV</button>
+        <label class="ghost">
+          Importa JSON
+          <input type="file" id="importJson" accept="application/json" hidden>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Salvataggio locale sul dispositivo. Funziona offline.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
